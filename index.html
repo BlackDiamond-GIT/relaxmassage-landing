@@ -12,6 +12,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="google-site-verification" content="lbsy6jxvJTMnwDdiLNwIU7bfOlm8XBqfQlRizG0bch0" />
 <title>Relax masáž</title>
+<script>document.documentElement.className += " js";</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
@@ -46,7 +47,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     background: var(--graphite-900);
     min-height: 100svh;
     display: flex;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
@@ -173,6 +175,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     width: 100%;
     max-width: 620px;
     padding: clamp(1.5rem, 7vw, 3rem);
+    /* Nahoře i dole místo pro pevný přepínač jazyků: na nízkém displeji se
+       s otevřeným výběrem studia obsah nesmí schovat pod něj. */
+    padding-block: max(clamp(1.5rem, 7vw, 3rem), 4.6rem);
     text-align: center;
     display: flex;
     flex-direction: column;
@@ -271,6 +276,62 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   }
   .cta svg { width: 1.05em; height: 1.05em; }
 
+  /* ───────── Výběr studia (jen dvě čísla: Opletalova a Soukenická) ───────── */
+  .book {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+  }
+  .studios {
+    width: 100%;
+    max-width: 23rem;
+    display: grid;
+    gap: 0.6rem;
+  }
+  /* S JavaScriptem se výběr otevře až po kliknutí na tlačítko; bez něj je vidět rovnou. */
+  .js .studios { display: none; }
+  .js .studios.is-open { display: grid; }
+  html:not(.js) .cta { display: none; }
+
+  .studios__title {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--gold-soft);
+  }
+  .studio {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 1.4rem;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--ink);
+    background: color-mix(in oklch, var(--graphite-700), transparent 25%);
+    border: 1px solid color-mix(in oklch, var(--gold-soft), transparent 70%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .studio:hover {
+    transform: translateY(-1px);
+    border-color: var(--gold-soft);
+  }
+  .studio:focus-visible {
+    outline: 2px solid var(--gold-soft);
+    outline-offset: 3px;
+  }
+  .studio__name { font-weight: 600; letter-spacing: 0.02em; }
+  .studio__num {
+    color: var(--gold-soft);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
   /* ───────── Адаптив для більших екранів ───────── */
   @media (min-width: 768px) {
     .wrap { gap: 2.6rem; }
@@ -308,17 +369,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="subtitle" data-i18n="subtitle"></p>
     </div>
 
-    <a class="cta" id="cta" href="https://wa.me/420607365598" rel="noopener">
+    <div class="book">
+    <button class="cta" id="cta" type="button" aria-expanded="false" aria-controls="studios">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.13c-.24.68-1.42 1.32-1.95 1.36-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.36-.15-.19-1.19-1.58-1.19-3.02s.75-2.14 1.02-2.43c.27-.29.59-.36.79-.36.2 0 .39.002.56.01.18.008.42-.07.66.5.24.59.83 2.03.9 2.18.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.07 1.31 2.36 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
       </svg>
-      <span data-i18n="cta"></span>
-    </a>
+      <span data-i18n="cta">Objednat se</span>
+    </button>
+
+    <div class="studios" id="studios" role="group" aria-labelledby="studios-title">
+      <p class="studios__title" id="studios-title" data-i18n="choose">Vyberte studio</p>
+      <a class="studio" data-phone-index="1" data-wa="420797669633" href="https://wa.me/420797669633" rel="noopener">
+        <span class="studio__name">Opletalova</span>
+        <span class="studio__num">+420 797 669 633</span>
+      </a>
+      <a class="studio" data-phone-index="2" data-wa="420778622334" href="https://wa.me/420778622334" rel="noopener">
+        <span class="studio__name">Soukenická</span>
+        <span class="studio__num">+420 778 622 334</span>
+      </a>
+    </div>
+    </div>
   </main>
 
   <script>
     (function () {
-      var WHATSAPP_MAIN = "420607365598";
+      // Rozhodnutí majitele z 8. 12. 2026: na webu smí být jen dvě čísla,
+      // Opletalova +420 797 669 633 a Soukenická +420 778 622 334. Jsou natvrdo
+      // v odkazech .studio (data-wa); tlačítko „Objednat se“ jen otevře výběr studia.
       var DEFAULT_LANG = "cs";
       var SUPPORTED = ["cs", "en", "ru"];
 
@@ -330,6 +407,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           titleAccent: "masáž",
           subtitle: "Vnímej každý dotek",
           cta: "Objednat se",
+          choose: "Vyberte studio",
           waText: "Dobrý den, rád/a bych se objednal/a na masáž."
         },
         en: {
@@ -339,6 +417,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           titleAccent: "massage",
           subtitle: "Feel every touch",
           cta: "Book a session",
+          choose: "Choose a studio",
           waText: "Hello, I would like to book a massage session."
         },
         ru: {
@@ -348,6 +427,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           titleAccent: "массаж",
           subtitle: "Почувствуй каждое прикосновение",
           cta: "Записаться на сеанс",
+          choose: "Выберите студию",
           waText: "Здравствуйте, хочу записаться на сеанс массажа."
         }
       };
@@ -404,7 +484,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
 
       var cta = document.getElementById("cta");
+      var panel = document.getElementById("studios");
+      var studios = Array.prototype.slice.call(panel.querySelectorAll(".studio"));
       var currentLang = DEFAULT_LANG;
+
+      function setOpen(open) {
+        panel.classList.toggle("is-open", open);
+        cta.setAttribute("aria-expanded", String(open));
+        if (open && studios.length) studios[0].focus();
+      }
 
       function apply(lang, updateUrl) {
         currentLang = lang;
@@ -415,7 +503,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           var key = el.getAttribute("data-i18n");
           if (t[key] != null) el.textContent = t[key];
         });
-        cta.href = "https://wa.me/" + WHATSAPP_MAIN + "?text=" + encodeURIComponent(t.waText);
+        studios.forEach(function (a) {
+          a.href = "https://wa.me/" + a.getAttribute("data-wa") + "?text=" + encodeURIComponent(t.waText);
+        });
         document.querySelectorAll(".lang button").forEach(function (b) {
           b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
         });
@@ -424,7 +514,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
 
       cta.addEventListener("click", function () {
-        trackWhatsAppClick(currentLang, 1, WHATSAPP_MAIN);
+        setOpen(!panel.classList.contains("is-open"));
+      });
+
+      studios.forEach(function (a) {
+        a.addEventListener("click", function () {
+          trackWhatsAppClick(
+            currentLang,
+            parseInt(a.getAttribute("data-phone-index"), 10) || 1,
+            a.getAttribute("data-wa")
+          );
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && panel.classList.contains("is-open")) {
+          setOpen(false);
+          cta.focus();
+        }
       });
 
       document.querySelectorAll(".lang button").forEach(function (b) {
